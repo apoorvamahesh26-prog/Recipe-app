@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h1>{{ recipe.title }}</h1>
+    <p class="text-muted">{{ recipe.prep_time_minutes }} min prep · {{ recipe.category }}</p>
+
+    <div class="d-flex align-items-center mb-3">
+        <label class="mr-2 font-weight-bold">Servings:</label>
+        <input type="number" id="servingsInput" class="form-control" style="width:80px;" value="{{ recipe.servings }}"
+            min="1" data-base-servings="{{ recipe.servings }}">
+    </div>
+
+    <h5>Ingredients</h5>
+    <ul id="ingredientList" class="list-group mb-4">
+        {% for line in recipe.ingredients.splitlines %}
+        <li class="list-group-item ingredient-line" data-raw="{{ line }}">{{ line }}</li>
+        {% endfor %}
+    </ul>
+
+    <h5>Instructions</h5>
+    <p style="white-space: pre-line;">{{ recipe.instructions }}</p>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var input = document.getElementById('servingsInput');
+        var baseServings = parseFloat(input.dataset.baseServings) || 1;
+
+        input.addEventListener('input', function () {
+            var newServings = parseFloat(input.value) || baseServings;
+            var factor = newServings / baseServings;
+
+            document.querySelectorAll('.ingredient-line').forEach(function (li) {
+                var raw = li.dataset.raw;
+                var match = raw.match(/^([\d.\/]+)\s*(.*)$/);
+                if (match) {
+                    var qty = eval(match[1].replace('/', '/')); // supports "1/2" style fractions
+                    var scaled = (qty * factor).toFixed(2).replace(/\.00$/, '');
+                    li.textContent = scaled + ' ' + match[2];
+                } else {
+                    li.textContent = raw; // no leading number, leave as-is
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

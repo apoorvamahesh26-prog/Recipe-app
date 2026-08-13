@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Recipe Box · Innoovatum</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-dark" style="background: linear-gradient(120deg,#c1440e,#7a1f1f);">
+        <a class="navbar-brand" href="{% url 'recipe_list' %}">🍲 Recipe Box</a>
+    </nav>
+
+    {% block content %}{% endblock content %}
+
+    <footer class="py-3 text-center text-muted">
+        Recipe Box · built with Django by Abdul Raheem Sutar for Innoovatum
+    </footer>
+</body>
+
+</html>
